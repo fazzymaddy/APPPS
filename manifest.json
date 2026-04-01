@@ -1,0 +1,28 @@
+{
+  "name": "Calm Together",
+  "short_name": "Calm",
+  "description": "Anxiety & palpitation relief exercises for Abdullah & Faez",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f9f6",
+  "theme_color": "#4caf82",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "categories": ["health", "lifestyle", "medical"],
+  "prefer_related_applications": false
+}

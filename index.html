@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f0f7f4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Calm Together" />
+  <meta name="description" content="Anxiety & palpitation relief for Abdullah & Faez" />
+  <title>Calm Together 🌿</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <div class="splash-leaf">🌿</div>
+    <h1 class="splash-title">Calm Together</h1>
+    <p class="splash-sub">For Abdullah & Faez</p>
+    <div class="splash-loader"><div class="loader-bar"></div></div>
+  </div>
+</div>
+
+<!-- NOTIFICATION POPUP -->
+<div id="notification-popup" class="notification-popup hidden">
+  <div class="notif-icon">💚</div>
+  <div class="notif-text"></div>
+  <button class="notif-close" onclick="closeNotif()">✕</button>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- SOS OVERLAY -->
+<div id="sos-overlay" class="sos-overlay hidden">
+  <div class="sos-box">
+    <div class="sos-pulse">🆘</div>
+    <h2>SOS Sent</h2>
+    <p id="sos-message"></p>
+    <button class="btn-primary" onclick="closeSOS()">I'm okay now</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="app hidden">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <span class="header-leaf">🌿</span>
+      <span class="header-title">Calm Together</span>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+      <button class="icon-btn" onclick="showPage('safety')" title="Safety">🛡️</button>
+    </div>
+  </header>
+
+  <!-- PAGES -->
+  <main class="pages">
+
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active">
+      <div class="greeting-card">
+        <div class="greeting-emoji" id="greeting-emoji">🌱</div>
+        <h2 class="greeting-text" id="greeting-text">Hey there 💚</h2>
+        <p class="greeting-sub" id="greeting-sub">Take a breath. You're safe.</p>
+      </div>
+
+      <div class="quick-sos-row">
+        <button class="sos-btn" onclick="triggerSOS()">
+          <span class="sos-btn-icon">🆘</span>
+          <span>SOS to Partner</span>
+        </button>
+        <button class="okay-btn" onclick="sendOkay()">
+          <span>💚 I'm Okay</span>
+        </button>
+      </div>
+
+      <div class="section-label">Choose an exercise</div>
+      <div class="exercise-grid" id="exercise-grid"></div>
+    </section>
+
+    <!-- EXERCISE PAGE -->
+    <section id="page-exercise" class="page">
+      <button class="back-btn" onclick="showPage('home')">← Back</button>
+      <div id="exercise-content"></div>
+    </section>
+
+    <!-- SAFETY PAGE -->
+    <section id="page-safety" class="page">
+      <button class="back-btn" onclick="showPage('home')">← Back</button>
+      <h2 class="page-title">🛡️ Safety Center</h2>
+
+      <div class="safety-card">
+        <h3>Partner Connection</h3>
+        <div class="partner-field">
+          <label>Partner's name</label>
+          <input type="text" id="partner-name" placeholder="Abdullah / Faez" oninput="saveSettings()" />
+        </div>
+        <div class="partner-field">
+          <label>Partner's WhatsApp (with country code)</label>
+          <input type="tel" id="partner-phone" placeholder="+92xxxxxxxxxx" oninput="saveSettings()" />
+        </div>
+      </div>
+
+      <div class="safety-card">
+        <h3>📍 Location Sharing</h3>
+        <p class="safety-desc">Share your live location link with your partner instantly.</p>
+        <button class="btn-primary" onclick="shareLocation()">Share My Location Now</button>
+        <div id="location-status" class="location-status"></div>
+      </div>
+
+      <div class="safety-card">
+        <h3>🆘 SOS Alert</h3>
+        <p class="safety-desc">Sends a WhatsApp message to your partner with your location and a help request.</p>
+        <button class="btn-danger" onclick="triggerSOS()">Send SOS Now</button>
+      </div>
+
+      <div class="safety-card">
+        <h3>💚 Check-in</h3>
+        <p class="safety-desc">Let your partner know you're okay.</p>
+        <button class="btn-okay" onclick="sendOkay()">Send "I'm Okay" Message</button>
+      </div>
+
+      <div class="safety-card">
+        <h3>🔔 Notifications</h3>
+        <button class="btn-primary" onclick="requestNotifications()">Enable Notifications</button>
+        <div id="notif-status" class="location-status"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="showPage('home')" id="nav-home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-btn" onclick="triggerSOS()" id="nav-sos">
+      <span class="nav-icon">🆘</span>
+      <span class="nav-label">SOS</span>
+    </button>
+    <button class="nav-btn" onclick="showPage('safety')" id="nav-safety">
+      <span class="nav-icon">🛡️</span>
+      <span class="nav-label">Safety</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- SETTINGS MODAL CONTENT (hidden template) -->
+<template id="settings-tpl">
+  <h2 style="margin-bottom:1.2rem">⚙️ Settings</h2>
+  <div class="partner-field">
+    <label>Your name</label>
+    <input type="text" id="my-name" placeholder="Abdullah or Faez" oninput="saveSettings()" />
+  </div>
+  <div class="partner-field">
+    <label>Partner's name</label>
+    <input type="text" id="s-partner-name" placeholder="Abdullah or Faez" oninput="saveSettings()" />
+  </div>
+  <div class="partner-field">
+    <label>Partner's WhatsApp</label>
+    <input type="tel" id="s-partner-phone" placeholder="+92xxxxxxxxxx" oninput="saveSettings()" />
+  </div>
+  <button class="btn-primary" style="margin-top:1rem;width:100%" onclick="closeModal()">Save & Close</button>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
